@@ -17,7 +17,6 @@ class Cliente extends Model
         'telefono',
         'correo',
         'direccion',
-        'rfc',
         'tipo_cliente',
         'id_tienda',
         'notas',

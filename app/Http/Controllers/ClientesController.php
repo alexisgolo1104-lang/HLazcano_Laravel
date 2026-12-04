@@ -76,7 +76,6 @@ class ClientesController extends Controller
             'telefono' => ['nullable', 'string', 'max:20'],
             'correo' => ['nullable', 'email', 'max:100'],
             'direccion' => ['nullable', 'string', 'max:200'],
-            'rfc' => ['nullable', 'string', 'max:20'],
             'tipo_cliente' => ['nullable', 'string', 'max:150'],
             'notas' => ['nullable', 'string', 'max:150'],
         ]);

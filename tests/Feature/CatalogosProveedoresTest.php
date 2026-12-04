@@ -295,6 +295,54 @@ class CatalogosProveedoresTest extends TestCase
         ])->assertForbidden();
     }
 
+    public function test_admin_can_delete_shelf_and_unassign_its_products(): void
+    {
+        $admin = $this->createUser('admin');
+        $employee = $this->createUser('empleado');
+        $this->actingAs($admin)->post(route('catalogos.store', 'anaqueles'), [
+            'codigo' => 'A-2',
+            'descripcion' => 'Anaquel para eliminar',
+        ])->assertRedirect(route('catalogos', ['seccion' => 'anaqueles']));
+
+        $shelfId = DB::table('anaqueles')->where('codigo', 'A-2')->value('id_anaquel');
+        $this->assertNotNull($shelfId);
+
+        DB::table('productos')->insert([
+            'id_catalogo' => 1,
+            'id_anaquel' => $shelfId,
+            'id_tienda' => 1,
+            'presentacion' => '100g',
+            'activo' => 0,
+        ]);
+        $productId = DB::table('productos')->where('id_anaquel', $shelfId)->value('id_producto');
+
+        DB::table('anaqueles')->insert([
+            'codigo' => 'OTRA-SUCURSAL',
+            'id_tienda' => 2,
+            'activo' => 1,
+        ]);
+        $otherShelfId = DB::table('anaqueles')->where('codigo', 'OTRA-SUCURSAL')->value('id_anaquel');
+        $this->actingAs($admin)
+            ->delete(route('catalogos.anaqueles.destroy', $otherShelfId))
+            ->assertNotFound();
+        $this->actingAs($employee)
+            ->delete(route('catalogos.anaqueles.destroy', $shelfId))
+            ->assertForbidden();
+
+        $this->actingAs($admin)
+            ->get(route('catalogos', ['seccion' => 'anaqueles']))
+            ->assertOk()
+            ->assertSee('Eliminar el anaquel A-2');
+
+        $this->actingAs($admin)
+            ->delete(route('catalogos.anaqueles.destroy', $shelfId))
+            ->assertRedirect(route('catalogos', ['seccion' => 'anaqueles']))
+            ->assertSessionHas('status', 'Anaquel eliminado. Los productos asociados quedaron sin anaquel asignado.');
+
+        $this->assertDatabaseMissing('anaqueles', ['id_anaquel' => $shelfId]);
+        $this->assertDatabaseHas('productos', ['id_producto' => $productId, 'id_anaquel' => null]);
+    }
+
     public function test_suppliers_are_managed_in_separate_admin_only_module(): void
     {
         $admin = $this->createUser('admin');

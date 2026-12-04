@@ -34,7 +34,9 @@
       <div class="sb-section">Análisis</div>
       <a class="sb-item {{ request()->routeIs('alertas') ? 'active' : '' }}" href="{{ route('alertas') }}"><span class="icon">🔔</span>Alertas</a>
       <a class="sb-item {{ request()->routeIs('localizador') ? 'active' : '' }}" href="{{ route('localizador') }}"><span class="icon">🗺️</span>Localizador</a>
+      @if (auth()->user()->rol !== 'empleado')
       <a class="sb-item {{ request()->routeIs('reportes') ? 'active' : '' }}" href="{{ route('reportes') }}"><span class="icon">📊</span>Reportes</a>
+      @endif
       @if (auth()->user()->rol !== 'empleado')
       <div class="sb-section">Configuración</div>
       <a class="sb-item {{ request()->routeIs('usuarios') ? 'active' : '' }}" href="{{ route('usuarios') }}"><span class="icon">👤</span>Usuarios</a>

@@ -129,27 +129,6 @@ class PanelController extends Controller
         return view('panel.localizador', compact('productos', 'anaqueles', 'selectedShelfId', 'conteosAnaquel', 'colores', 'tipos'));
     }
 
-    public function reportes(): View
-    {
-        $query = DB::table('ventas as v')
-            ->where('v.id_tienda', Auth::user()->id_tienda)
-            ->whereBetween('v.fecha', [now()->startOfMonth()->toDateString(), now()->endOfMonth()->toDateString()])
-            ->where(function ($query) {
-                $query->whereNull('v.notas')
-                    ->orWhere(function ($query) {
-                        $query->where('v.notas', 'not like', 'CANCELADA:%')
-                            ->where('v.notas', 'not like', 'DEVOLUCION:%');
-                    });
-            });
-        $ventas = (clone $query)->orderByDesc('v.fecha')->orderByDesc('v.id_venta')->get();
-
-        return view('panel.reportes', [
-            'total' => (clone $query)->sum('v.total'),
-            'cantidad' => (clone $query)->count(),
-            'ventas' => $ventas,
-        ]);
-    }
-
     public function usuarios(): View
     {
         abort_unless(in_array(Auth::user()->rol, ['superadmin', 'admin'], true), 403);

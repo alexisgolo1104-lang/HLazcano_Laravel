@@ -1,15 +1,16 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CatalogosController;
 use App\Http\Controllers\ClientesController;
 use App\Http\Controllers\ComprasController;
-use App\Http\Controllers\CatalogosController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EgresosController;
 use App\Http\Controllers\InventarioController;
 use App\Http\Controllers\PanelController;
 use App\Http\Controllers\PdfController;
 use App\Http\Controllers\ProveedoresController;
+use App\Http\Controllers\ReportesController;
 use App\Http\Controllers\RespaldoController;
 use App\Http\Controllers\VentasController;
 use Illuminate\Support\Facades\Route;
@@ -66,7 +67,8 @@ Route::middleware(['auth', 'password.change'])->group(function () {
     Route::get('/alertas', [PanelController::class, 'alertas'])->name('alertas');
     Route::post('/alertas/atender-todas', [PanelController::class, 'atenderTodasAlertas'])->name('alertas.atender-todas');
     Route::get('/localizador', [PanelController::class, 'localizador'])->name('localizador');
-    Route::get('/reportes', [PanelController::class, 'reportes'])->name('reportes');
+    Route::get('/reportes', [ReportesController::class, 'index'])->name('reportes');
+    Route::get('/reportes/exportar', [ReportesController::class, 'exportar'])->name('reportes.exportar');
     Route::get('/usuarios', [PanelController::class, 'usuarios'])->name('usuarios');
     Route::get('/usuarios/{id}/editar', [PanelController::class, 'editarUsuario'])->name('usuarios.edit');
     Route::put('/usuarios/{id}', [PanelController::class, 'actualizarUsuario'])->name('usuarios.update');
@@ -82,6 +84,7 @@ Route::middleware(['auth', 'password.change'])->group(function () {
     Route::get('/catalogos/{seccion}/{id}/editar', [CatalogosController::class, 'edit'])->name('catalogos.edit');
     Route::post('/catalogos/{seccion}', [CatalogosController::class, 'store'])->name('catalogos.store');
     Route::put('/catalogos/{seccion}/{id}', [CatalogosController::class, 'update'])->name('catalogos.update');
+    Route::delete('/catalogos/anaqueles/{id}', [CatalogosController::class, 'destroyShelf'])->name('catalogos.anaqueles.destroy');
     Route::patch('/catalogos/productos/{id}/estado', [CatalogosController::class, 'deactivateProduct'])->name('catalogos.productos.estado');
     Route::get('/proveedores', [ProveedoresController::class, 'index'])->name('proveedores');
     Route::get('/proveedores/{id}/editar', [ProveedoresController::class, 'edit'])->name('proveedores.edit');

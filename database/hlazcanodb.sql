@@ -182,7 +182,6 @@ CREATE TABLE `clientes` (
   `telefono` varchar(20) DEFAULT NULL,
   `correo` varchar(100) DEFAULT NULL,
   `direccion` varchar(200) DEFAULT NULL,
-  `rfc` varchar(20) DEFAULT NULL,
   `tipo_cliente` varchar(150) DEFAULT NULL,
   `id_tienda` int NOT NULL,
   `notas` varchar(150) DEFAULT NULL,
@@ -201,7 +200,7 @@ CREATE TABLE `clientes` (
 
 LOCK TABLES `clientes` WRITE;
 /*!40000 ALTER TABLE `clientes` DISABLE KEYS */;
-INSERT INTO `clientes` VALUES (1,'María González','222-111-0001','','','','Comprador individual',1,'',1,'2026-04-21','2026-05-08'),(2,'J. Pérez','222-111-0002',NULL,NULL,NULL,'Comprador individual',1,NULL,0,'2026-04-21','2026-05-08'),(3,'Artesanías del Valle','222-333-0010','contacto@artval.mx',NULL,NULL,'Taller / Negocio',1,NULL,1,'2026-04-21',NULL),(4,'Ana López Martínez','222-444-5566','ana.lopez@gmail.com','Calle Hidalgo 45, Col. Centro, Puebla','LOMA850312AB3','Comprador individual',1,'Cliente frecuente, prefiere hilo de algodón',1,'2026-05-04',NULL),(5,'Armando Hoyos','2481002236','eugenio@gmail.com','Domingo Arenas #2','HOAR148956CD4','Fisico',1,NULL,0,'2026-10-19','2026-10-19'),(6,'Jhonathan Pérez','2228794561','jhony94@gmail.com',NULL,'CPJH947861D21','Fisico',1,NULL,1,'2026-10-29','2026-10-29');
+INSERT INTO `clientes` VALUES (1,'María González','222-111-0001','','','Comprador individual',1,'',1,'2026-04-21','2026-05-08'),(2,'J. Pérez','222-111-0002',NULL,NULL,'Comprador individual',1,NULL,0,'2026-04-21','2026-05-08'),(3,'Artesanías del Valle','222-333-0010','contacto@artval.mx',NULL,'Taller / Negocio',1,NULL,1,'2026-04-21',NULL),(4,'Ana López Martínez','222-444-5566','ana.lopez@gmail.com','Calle Hidalgo 45, Col. Centro, Puebla','Comprador individual',1,'Cliente frecuente, prefiere hilo de algodón',1,'2026-05-04',NULL),(5,'Armando Hoyos','2481002236','eugenio@gmail.com','Domingo Arenas #2','Fisico',1,NULL,0,'2026-10-19','2026-10-19'),(6,'Jhonathan Pérez','2228794561','jhony94@gmail.com',NULL,'Fisico',1,NULL,1,'2026-10-29','2026-10-29');
 /*!40000 ALTER TABLE `clientes` ENABLE KEYS */;
 UNLOCK TABLES;
 

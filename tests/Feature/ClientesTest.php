@@ -34,7 +34,6 @@ class ClientesTest extends TestCase
             $table->string('telefono', 20)->nullable();
             $table->string('correo', 100)->nullable();
             $table->string('direccion', 200)->nullable();
-            $table->string('rfc', 20)->nullable();
             $table->string('tipo_cliente', 150)->nullable();
             $table->unsignedInteger('id_tienda');
             $table->string('notas', 150)->nullable();
@@ -69,7 +68,8 @@ class ClientesTest extends TestCase
         $this->actingAs($user)
             ->get(route('clientes.edit', $cliente->id_cliente))
             ->assertOk()
-            ->assertSee('Cliente anterior');
+            ->assertSee('Cliente anterior')
+            ->assertDontSee('RFC');
 
         $this->actingAs($user)
             ->put(route('clientes.update', $cliente->id_cliente), [
@@ -77,7 +77,6 @@ class ClientesTest extends TestCase
                 'telefono' => '5551234567',
                 'correo' => 'cliente@example.test',
                 'direccion' => 'Calle Principal 10',
-                'rfc' => 'RFC123',
                 'tipo_cliente' => 'Taller',
                 'notas' => 'Datos actualizados',
                 'id_tienda' => 2,
@@ -91,7 +90,6 @@ class ClientesTest extends TestCase
             'telefono' => '5551234567',
             'correo' => 'cliente@example.test',
             'direccion' => 'Calle Principal 10',
-            'rfc' => 'RFC123',
             'tipo_cliente' => 'Taller',
             'notas' => 'Datos actualizados',
             'id_tienda' => 1,
@@ -99,6 +97,41 @@ class ClientesTest extends TestCase
             'creado_en' => '2026-01-15',
             'actualizado_en' => now()->toDateString(),
         ]);
+    }
+
+    public function test_new_client_form_and_storage_do_not_include_rfc(): void
+    {
+        $user = $this->createUser('empleado', 1);
+
+        $this->actingAs($user)
+            ->get(route('clientes'))
+            ->assertOk()
+            ->assertDontSee('RFC');
+
+        $this->actingAs($user)
+            ->post(route('clientes.store'), [
+                'nombre' => 'Cliente nuevo',
+                'rfc' => 'RFC123',
+            ])
+            ->assertRedirect(route('clientes'));
+
+        $this->assertDatabaseHas('clientes', [
+            'nombre' => 'Cliente nuevo',
+            'id_tienda' => 1,
+        ]);
+        $this->assertFalse(Schema::hasColumn('clientes', 'rfc'));
+    }
+
+    public function test_migration_removes_rfc_from_existing_client_table(): void
+    {
+        Schema::table('clientes', function (Blueprint $table) {
+            $table->string('rfc', 20)->nullable();
+        });
+
+        $migration = require database_path('migrations/2026_11_18_000000_remove_rfc_from_clientes_table.php');
+        $migration->up();
+
+        $this->assertFalse(Schema::hasColumn('clientes', 'rfc'));
     }
 
     public function test_deactivating_client_preserves_record_and_hides_it_from_active_list(): void

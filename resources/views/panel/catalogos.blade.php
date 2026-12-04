@@ -98,6 +98,11 @@
                 <td><div class="tbl-actions">
                   <a class="btn btn-sm" href="{{ route('catalogos.edit', [$seccion, $registro->id]) }}" aria-label="Editar anaquel {{ $registro->codigo }}">✏️</a>
                   <a class="btn btn-sm" href="{{ route('localizador', ['anaquel' => $registro->id]) }}">🗺️ Ver</a>
+                  <form method="POST" action="{{ route('catalogos.anaqueles.destroy', $registro->id) }}" data-confirm="¿Eliminar el anaquel {{ $registro->codigo }}? Los productos asociados quedarán sin anaquel asignado.">
+                    @csrf
+                    @method('DELETE')
+                    <button class="btn btn-sm btn-danger" type="submit">Eliminar</button>
+                  </form>
                 </div></td>
               </tr>
             @empty

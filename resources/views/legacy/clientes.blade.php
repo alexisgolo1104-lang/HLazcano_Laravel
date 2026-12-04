@@ -21,7 +21,6 @@
           <th>Teléfono</th>
           <th>Correo</th>
           <th>Tipo</th>
-          <th>RFC</th>
           <th>Tienda</th>
           <th>Acciones</th>
         </tr>

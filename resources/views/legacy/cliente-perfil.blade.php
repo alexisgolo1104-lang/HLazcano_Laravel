@@ -17,7 +17,6 @@
         <div><div class="form-label">Teléfono</div><div>222-555-0202</div></div>
         <div><div class="form-label">Correo</div><div class="text-sm">[correo@empresa.com]</div></div>
         <div><div class="form-label">Tienda preferida</div><div>Sucursal 1 — Santa María Texmelucan</div></div>
-        <div><div class="form-label">RFC</div><div>AVAL920318BC4</div></div>
         <div style="grid-column:span 2"><div class="form-label">Dirección</div><div>Av. Reforma #48, Santa María Texmelucan</div></div>
         <div style="grid-column:span 2"><div class="form-label">Notas</div><div class="text-sm" style="color:var(--muted);background:var(--surf2);padding:8px 10px;border-radius:7px">Taller de tejidos. Pedidos grandes los viernes. Solicita factura cuando el monto supera $500.</div></div>
       </div>

@@ -134,6 +134,34 @@ class CatalogosController extends Controller
             ->with('status', 'Producto desactivado del catálogo. Los registros existentes en Inventario se conservaron.');
     }
 
+    public function destroyShelf(int $id): RedirectResponse
+    {
+        $this->authorizeCatalogManagement();
+        $storeId = (int) Auth::user()->id_tienda;
+        $shelf = DB::table('anaqueles')
+            ->where('id_anaquel', $id)
+            ->where('id_tienda', $storeId)
+            ->where('activo', 1)
+            ->first();
+        abort_if(! $shelf, 404);
+
+        DB::transaction(function () use ($id, $storeId) {
+            DB::table('productos')
+                ->where('id_anaquel', $id)
+                ->update(['id_anaquel' => null]);
+
+            $deleted = DB::table('anaqueles')
+                ->where('id_anaquel', $id)
+                ->where('id_tienda', $storeId)
+                ->where('activo', 1)
+                ->delete();
+            abort_if(! $deleted, 404);
+        });
+
+        return redirect()->route('catalogos', ['seccion' => 'anaqueles'])
+            ->with('status', 'Anaquel eliminado. Los productos asociados quedaron sin anaquel asignado.');
+    }
+
     private function validateCatalogProduct(Request $request, ?int $id = null): array
     {
         $uniqueName = Rule::unique('catalogo_productos', 'nombre');
